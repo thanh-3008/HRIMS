@@ -1,0 +1,36 @@
+﻿@model HRIMS.Models.AttendanceViewModel
+
+@{
+    ViewData["Title"] = "Edit Attendance";
+}
+
+<div class="container mt-4">
+    <h2 class="text-uppercase">Edit Attendance Record</h2>
+
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="ID" />
+
+        <div class="mb-3">
+            <label for="EmployeeID" class="form-label">Employee</label>
+            <select asp-for="EmployeeID" asp-items="ViewBag.Employees" class="form-control" required>
+                <option value="">-- Select Employee --</option>
+            </select>
+            <span asp-validation-for="EmployeeID" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="CheckIn" class="form-label">Check-In Time</label>
+            <input type="datetime-local" asp-for="CheckIn" class="form-control" required>
+            <span asp-validation-for="CheckIn" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="CheckOut" class="form-label">Check-Out Time (Optional)</label>
+            <input type="datetime-local" asp-for="CheckOut" class="form-control">
+            <span asp-validation-for="CheckOut" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </form>
+</div>

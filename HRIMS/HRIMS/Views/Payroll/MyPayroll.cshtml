@@ -1,0 +1,85 @@
+﻿@model List<BusinessObject.Entities.Payroll>
+
+@{
+    ViewData["Title"] = "Payroll Management";
+    int currentPage = ViewBag.CurrentPage;
+    int totalPages = ViewBag.TotalPages;
+    int pageSize = ViewBag.PageSize;
+    int stt = (currentPage - 1) * pageSize + 1;
+}
+
+<div class="container mt-4">
+    <h2 class="text-uppercase">Payroll Management</h2>
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Employee</th>
+                <th>Basic Salary</th>
+                <th>Bonus</th>
+                <th>Deductions</th>
+                <th>Net Salary</th>
+                <th>Payment Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="8" class="text-center">No payroll records found.</td>
+                </tr>
+            }
+            else
+            {
+                @foreach (var payroll in Model)
+                {
+                    <tr>
+                        <td>@stt</td>
+                        <td>@payroll.Employee.User.FullName</td>
+                        <td>@payroll.BasicSalary.ToString("C")</td>
+                        <td>@payroll.Bonus.ToString("C")</td>
+                        <td>@payroll.Deductions.ToString("C")</td>
+                        <td><strong>@((payroll.BasicSalary + payroll.Bonus - payroll.Deductions).ToString("C", System.Globalization.CultureInfo.GetCultureInfo("en-US")))</strong></td>
+                        <td>@payroll.PaymentDate.ToString("yyyy-MM-dd")</td>
+                    </tr>
+                    stt++;
+                }
+            }
+        </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <nav>
+        <ul class="pagination justify-content-center">
+            @if (currentPage > 1)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="?searchTerm=@ViewBag.SearchTerm&employeeId=@ViewBag.EmployeeId&pageNumber=1">First</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?searchTerm=@ViewBag.SearchTerm&employeeId=@ViewBag.EmployeeId&pageNumber=@(currentPage - 1)">Previous</a>
+                </li>
+            }
+
+            <li class="page-item active"><span class="page-link">@currentPage</span></li>
+
+            @if (currentPage < totalPages)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="?searchTerm=@ViewBag.SearchTerm&employeeId=@ViewBag.EmployeeId&pageNumber=@(currentPage + 1)">Next</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?searchTerm=@ViewBag.SearchTerm&employeeId=@ViewBag.EmployeeId&pageNumber=@totalPages">Last</a>
+                </li>
+            }
+        </ul>
+    </nav>
+</div>
+
+<script>
+    function confirmDelete(payrollId) {
+        if (confirm("Are you sure you want to delete this payroll record?")) {
+            window.location.href = "/Payroll/Delete/" + payrollId;
+        }
+    }
+</script>

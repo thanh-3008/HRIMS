@@ -1,0 +1,27 @@
+﻿@model HRIMS.Models.DepartmentViewModel
+
+@{
+    ViewData["Title"] = "Edit Department";
+}
+
+<div class="container mt-4">
+    <h2 style="text-transform: uppercase;">Edit Department</h2>
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="ID" />
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Department Name</label>
+            <input asp-for="Name" class="form-control" required>
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ManagerID" class="form-label">Department</label>
+            <select asp-for="ManagerID" asp-items="ViewBag.Managers" class="form-select"></select>
+            <span asp-validation-for="ManagerID" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">Save Changes</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

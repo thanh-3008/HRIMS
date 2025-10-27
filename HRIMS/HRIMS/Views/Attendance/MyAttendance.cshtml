@@ -1,0 +1,147 @@
+﻿@model List<BusinessObject.Entities.Attendance>
+
+@{
+    ViewData["Title"] = "Attendance Records";
+    int currentPage = ViewBag.CurrentPage;
+    int totalPages = ViewBag.TotalPages;
+    int pageSize = ViewBag.PageSize;
+    int stt = (currentPage - 1) * pageSize + 1; // Tính số thứ tự
+}
+
+<div class="container mt-4">
+    <h2 class="text-uppercase">Attendance Records</h2>
+
+    <!-- Search & Filter -->
+    <form method="get" class="mb-3">
+        <div class="row g-2">
+ @*            <!-- Search by Employee Name -->
+            <div class="col-md-4">
+                <input type="text" name="searchTerm" class="form-control" placeholder="Search by Employee Name" value="@ViewBag.SearchTerm">
+            </div>
+ *@
+            <!-- Filter by Date -->
+            <div class="col-md-3">
+                <input type="date" name="startDate" class="form-control" value="@ViewBag.StartDate">
+            </div>
+
+            <div class="col-md-3">
+                <input type="date" name="endDate" class="form-control" value="@ViewBag.EndDate">
+            </div>
+
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary">Filter</button>
+                <a href="@Url.Action("MyAttendance")" class="btn btn-secondary">Clear</a>
+            </div>
+        </div>
+    </form>
+
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Employee</th>
+                <th>Check-In</th>
+                <th>Check-Out</th>
+                <th>Work Hours</th>
+                <th>Created At</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="7" class="text-center">No attendance records found.</td>
+                </tr>
+            }
+            else
+            {
+                @foreach (var attendance in Model)
+                {
+                    <tr>
+                        <td>@stt</td>
+                        <td>@attendance.Employee.User.FullName</td>
+                        <td>@attendance.CheckIn</td>
+                        <td>@(attendance.CheckOut?.ToString() ?? "Not Checked Out")</td>
+                        <td>@attendance.WorkHours</td>
+                        <td>@attendance.CreatedAt.ToString("yyyy-MM-dd")</td>
+                        <td>
+                            @if (attendance.IsReported)
+                            {
+                                <span class="badge bg-success">Reported</span>
+                            }
+                            else
+                            {
+                                <button class="btn btn-warning btn-sm" onclick="showReportModal('@attendance.ID', '@attendance.Note')">Report</button>
+                            }
+                        </td>
+                    </tr>
+                    stt++;
+                    <!-- Tăng STT -->
+                }
+            }
+        </tbody>
+    </table>
+
+    <!-- Report Modal -->
+    <div class="modal fade" id="reportModal" tabindex="-1" aria-labelledby="reportModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="reportModalLabel">Report Attendance</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="reportForm" method="post" action="/Attendance/ReportAttendance">
+                    <div class="modal-body">
+                        <input type="hidden" id="reportAttendanceId" name="id" />
+                        <div class="mb-3">
+                            <label for="reportNote" class="form-label">Note</label>
+                            <textarea class="form-control" id="reportNote" name="reportNote" rows="3" required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Pagination -->
+    <nav>
+        <ul class="pagination justify-content-center">
+            @if (currentPage > 1)
+            {
+                <li class="page-item"><a class="page-link" href="?searchTerm=@ViewBag.SearchTerm&startDate=@ViewBag.StartDate&endDate=@ViewBag.EndDate&pageNumber=1">First</a></li>
+                <li class="page-item"><a class="page-link" href="?searchTerm=@ViewBag.SearchTerm&startDate=@ViewBag.StartDate&endDate=@ViewBag.EndDate&pageNumber=@(currentPage - 1)">Previous</a></li>
+            }
+
+            <li class="page-item active"><span class="page-link">@currentPage</span></li>
+
+            @if (currentPage < totalPages)
+            {
+                <li class="page-item"><a class="page-link" href="?searchTerm=@ViewBag.SearchTerm&startDate=@ViewBag.StartDate&endDate=@ViewBag.EndDate&pageNumber=@(currentPage + 1)">Next</a></li>
+                <li class="page-item"><a class="page-link" href="?searchTerm=@ViewBag.SearchTerm&startDate=@ViewBag.StartDate&endDate=@ViewBag.EndDate&pageNumber=@totalPages">Last</a></li>
+            }
+        </ul>
+    </nav>
+</div>
+
+<script>
+    function confirmDelete(attendanceId) {
+        if (confirm("Are you sure you want to delete this record?")) {
+            window.location.href = "/Attendance/Delete/" + attendanceId;
+        }
+    }
+</script>
+
+<script>
+    function showReportModal(attendanceId, note) {
+        document.getElementById("reportAttendanceId").value = attendanceId;
+        document.getElementById("reportNote").value = note;
+        var reportModal = new bootstrap.Modal(document.getElementById("reportModal"));
+        reportModal.show();
+    }
+</script>

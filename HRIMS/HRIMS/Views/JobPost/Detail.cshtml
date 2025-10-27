@@ -1,0 +1,140 @@
+﻿@using BusinessObject.Entities
+@model BusinessObject.Entities.JobPost
+@{
+    ViewData["Title"] = "Job Details";
+    var applications = @Model.JobApplications;
+}
+
+<div class="container mt-4">
+    <h2>@Model.Title</h2>
+    <p><strong>Position:</strong> @Model.Position</p>
+    <p><strong>Quantity:</strong> @Model.Quanity</p>
+    <p><strong>Salary:</strong> @Model.Salary</p>
+    <p><strong>Description:</strong> @Model.Description</p>
+    <p><strong>Posted By:</strong> @Model.CreatedBy.FullName</p>
+    <p><strong>Posted On:</strong> @Model.CreatedAt.ToString("yyyy-MM-dd")</p>
+
+    <h3 class="mt-4">Job Applications</h3>
+    @if (applications != null && applications.Count > 0)
+    {
+        <table class="table table-bordered mt-3">
+            <thead class="table-dark">
+                <tr>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>CV</th>
+                    <th>Review</th>
+                    <th>Interview Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var app in applications)
+                {
+                    <tr>
+                        <td>@app.FullName</td>
+                        <td>@app.Email</td>
+                        <td><a href="@app.LinkCv" target="_blank">View CV</a></td>
+                        <td>@app.Review</td>
+                        <td>@(app.InterviewAt != DateTime.MinValue ? app.InterviewAt.ToString("yyyy-MM-dd HH:mm") : "N/A")</td>
+                        <td>
+                            @if (app.Status == JobApplicationStatus.Pending)
+                            {
+                                <form asp-action="Approve" asp-route-applicationId="@app.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                                </form>
+                                <form asp-action="Reject" asp-route-applicationId="@app.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                                </form>
+                                <button class="btn btn-warning btn-sm" onclick="showInterviewModal('@app.Id')">Invite Interview</button>
+                            }
+                            else if (app.Status == JobApplicationStatus.Interview)
+                            {
+                                <button class="btn btn-primary btn-sm" onclick="showReviewModal('@app.Id')">Add Review</button>
+                                <form asp-action="Approve" asp-route-applicationId="@app.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                                </form>
+                                <form asp-action="Reject" asp-route-applicationId="@app.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                                </form>
+                            }
+                            else if (app.Status == JobApplicationStatus.Accepted)
+                            {
+                                <span class="badge bg-success">Accepted</span>
+                            }
+                            else if (app.Status == JobApplicationStatus.Rejected)
+                            {
+                                <span class="badge bg-danger">Rejected</span>
+                            }
+
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>No applications received yet.</p>
+    }
+</div>
+
+<div class="modal fade" id="reviewModal" tabindex="-1" aria-labelledby="reviewModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="reviewModalLabel">Add Interview Review</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="reviewForm" asp-action="AddReview" method="post">
+                    <input type="hidden" id="reviewApplicationId" name="applicationId">
+                    <div class="mb-3">
+                        <label for="reviewText" class="form-label">Review</label>
+                        <textarea class="form-control" id="reviewText" name="review" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Review</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal for Interview Invitation -->
+<div class="modal fade" id="interviewModal" tabindex="-1" aria-labelledby="interviewModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="interviewModalLabel">Invite for Interview</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="interviewForm" asp-action="InviteForInterview" method="post">
+                    <input type="hidden" id="appId" name="applicationId" />
+                    <div class="mb-3">
+                        <label>Interview Date & Time</label>
+                        <input type="datetime-local" name="interviewDate" class="form-control" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Invitation</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showReviewModal(applicationId) {
+        document.getElementById("reviewApplicationId").value = applicationId;
+        new bootstrap.Modal(document.getElementById("reviewModal")).show();
+    }
+</script>
+
+
+<script>
+    function showInterviewModal(applicationId) {
+        document.getElementById('appId').value = applicationId;
+        var modal = new bootstrap.Modal(document.getElementById('interviewModal'));
+        modal.show();
+    }
+</script>

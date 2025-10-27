@@ -1,0 +1,33 @@
+﻿@model BusinessObject.Entities.JobPost
+
+@{
+    ViewData["Title"] = "Create Job Post";
+}
+
+<div class="container mt-4">
+    <h2>Create Job Post</h2>
+
+    <form asp-action="Create" method="post">
+        <div class="mb-3">
+            <label>Title</label>
+            <input asp-for="Title" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label>Description</label>
+            <textarea asp-for="Description" class="form-control" required></textarea>
+        </div>
+        <div class="mb-3">
+            <label>Position</label>
+            <input asp-for="Position" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label>Quantity</label>
+            <input asp-for="Quanity" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label>Salary</label>
+            <input asp-for="Salary" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Create</button>
+    </form>
+</div>

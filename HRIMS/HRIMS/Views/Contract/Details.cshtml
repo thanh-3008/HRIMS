@@ -1,0 +1,27 @@
+﻿@model BusinessObject.Entities.Contract
+
+@{
+    ViewData["Title"] = "Contract Details";
+}
+
+<div class="container mt-4">
+    <h2 style="text-transform: uppercase;">Contract Details</h2>
+
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Contract Information</h5>
+
+            <p><strong>Employee:</strong> @Model.Employee.User.FullName</p>
+            <p><strong>Start Date:</strong> @Model.StartDate.ToString("yyyy-MM-dd")</p>
+            <p><strong>End Date:</strong> @Model.EndDate.ToString("yyyy-MM-dd")</p>
+            <p><strong>Contract Type:</strong> @Model.ContractType</p>
+            <p><strong>Salary Terms:</strong> @Model.SalaryTerms</p>
+            <p><strong>Salary:</strong> @Model.Salary</p>
+            <p><strong>Created At:</strong> @Model.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss")</p>
+            <p><strong>Updated At:</strong> @Model.UpdatedAt.ToString("yyyy-MM-dd HH:mm:ss")</p>
+
+            <a asp-action="Edit" asp-route-id="@Model.ID" class="btn btn-warning">Edit</a>
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>

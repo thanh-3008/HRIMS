@@ -1,0 +1,34 @@
+﻿@using BusinessObject.Entities
+@model Notification
+@{
+    var userId = Context.Session.GetString("UserID");
+    var userEmail = Context.Session.GetString("UserEmail");
+    var userRole = Context.Session.GetString("UserRole");
+}
+@{
+    ViewData["Title"] = "Notification Details";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">@Model.Title</h4>
+        </div>
+        <div class="card-body">
+            <p class="text-muted">
+                <i class="fas fa-user"></i> Created by: @Model.CreatedBy.FullName |
+                <i class="far fa-clock"></i> @Model.CreatedDate.ToString("f")
+            </p>
+            <hr />
+            <p class="lead">@Html.Raw(Model.Content)</p>
+            <p class="lead">@Html.Raw(Model.Priotity)</p>
+        </div>
+        <div class="card-footer text-end">
+            <a asp-action="Index" class="btn btn-secondary">Back</a>
+            @if (userRole != "Employee")
+            {
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+            }
+        </div>
+    </div>
+</div>

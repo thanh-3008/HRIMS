@@ -1,0 +1,84 @@
+﻿@model List<BusinessObject.Entities.Payroll>
+
+@{
+    ViewData["Title"] = "Approve Payrolls";
+    int currentPage = ViewBag.CurrentPage;
+    int totalPages = ViewBag.TotalPages;
+    int pageSize = ViewBag.PageSize;
+    int stt = (currentPage - 1) * pageSize + 1;
+}
+
+<div class="container mt-4">
+    <h2 class="text-uppercase">Approve Payrolls</h2>
+
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Employee</th>
+                <th>Basic Salary</th>
+                <th>Bonus</th>
+                <th>Deductions</th>
+                <th>Net Salary</th>
+                <th>Payment Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="8" class="text-center">No pending payrolls to approve.</td>
+                </tr>
+            }
+            else
+            {
+                @foreach (var payroll in Model)
+                {
+                    <tr>
+                        <td>@stt</td>
+                        <td>@payroll.Employee.User.FullName</td>
+                        <td>@payroll.BasicSalary.ToString("C")</td>
+                        <td>@payroll.Bonus.ToString("C")</td>
+                        <td>@payroll.Deductions.ToString("C")</td>
+                        <td><strong>@((payroll.BasicSalary + payroll.Bonus - payroll.Deductions).ToString("C"))</strong></td>
+                        <td>@payroll.PaymentDate.ToString("yyyy-MM-dd")</td>
+                        <td>
+                            <form asp-action="Approve" asp-route-id="@payroll.ID" method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                            </form>
+                        </td>
+                    </tr>
+                    stt++;
+                }
+            }
+        </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <nav>
+        <ul class="pagination justify-content-center">
+            @if (currentPage > 1)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="?pageNumber=1">First</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?pageNumber=@(currentPage - 1)">Previous</a>
+                </li>
+            }
+
+            <li class="page-item active"><span class="page-link">@currentPage</span></li>
+
+            @if (currentPage < totalPages)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="?pageNumber=@(currentPage + 1)">Next</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?pageNumber=@totalPages">Last</a>
+                </li>
+            }
+        </ul>
+    </nav>
+</div>

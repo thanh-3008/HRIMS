@@ -1,0 +1,45 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35707.178
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "1. Presentation Layer", "1. Presentation Layer", "{298B8617-1F6D-4C87-8F71-EDEE12886B35}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "2. Business Layer", "2. Business Layer", "{12FA5FFD-0024-4158-BD0B-3509270D5387}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "3. DataAccess Layer", "3. DataAccess Layer", "{6B8B9E27-85C2-4286-AC8E-1BD77D690228}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataAccess", "DataAccess\DataAccess.csproj", "{3CE4E63C-8A8F-4007-9CE7-CC20BBC9EADE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BusinessObject", "BusinessObject\BusinessObject.csproj", "{BDE92E17-3B45-44BA-A9FD-0A8C7FABDE11}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HRIMS", "HRIMS\HRIMS.csproj", "{42A1D3AB-EA25-4A36-8C2E-AA2B316EC327}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3CE4E63C-8A8F-4007-9CE7-CC20BBC9EADE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3CE4E63C-8A8F-4007-9CE7-CC20BBC9EADE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3CE4E63C-8A8F-4007-9CE7-CC20BBC9EADE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3CE4E63C-8A8F-4007-9CE7-CC20BBC9EADE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BDE92E17-3B45-44BA-A9FD-0A8C7FABDE11}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BDE92E17-3B45-44BA-A9FD-0A8C7FABDE11}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BDE92E17-3B45-44BA-A9FD-0A8C7FABDE11}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BDE92E17-3B45-44BA-A9FD-0A8C7FABDE11}.Release|Any CPU.Build.0 = Release|Any CPU
+		{42A1D3AB-EA25-4A36-8C2E-AA2B316EC327}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{42A1D3AB-EA25-4A36-8C2E-AA2B316EC327}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{42A1D3AB-EA25-4A36-8C2E-AA2B316EC327}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{42A1D3AB-EA25-4A36-8C2E-AA2B316EC327}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{3CE4E63C-8A8F-4007-9CE7-CC20BBC9EADE} = {6B8B9E27-85C2-4286-AC8E-1BD77D690228}
+		{BDE92E17-3B45-44BA-A9FD-0A8C7FABDE11} = {12FA5FFD-0024-4158-BD0B-3509270D5387}
+		{42A1D3AB-EA25-4A36-8C2E-AA2B316EC327} = {298B8617-1F6D-4C87-8F71-EDEE12886B35}
+	EndGlobalSection
+EndGlobal

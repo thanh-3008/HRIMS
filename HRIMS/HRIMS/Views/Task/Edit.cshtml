@@ -1,0 +1,96 @@
+﻿@model TaskViewModel
+
+@{
+    ViewData["Title"] = "Edit Task";
+}
+
+<div class="container mt-4">
+    <h2 class="text-uppercase">Edit Task</h2>
+
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="ID" /> <!-- Hidden ID field -->
+
+        <div class="row g-3">
+            <!-- Task Title -->
+            <div class="col-md-6">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" placeholder="Enter task title">
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <!-- Assigned Employee -->
+            <div class="col-md-6">
+                <label asp-for="AssignedTo" class="form-label"></label>
+                <select asp-for="AssignedTo" class="form-control">
+                    <option value="">-- Select Employee --</option>
+                    @foreach (var employee in ViewBag.Employees)
+                    {
+                        <option value="@employee.ID" selected="@(Model.AssignedTo == employee.ID ? "selected" : null)">
+                            @employee.User.FullName
+                        </option>
+                    }
+                </select>
+                <span asp-validation-for="AssignedTo" class="text-danger"></span>
+            </div>
+
+            <!-- Department -->
+            <div class="col-md-6">
+                <label asp-for="DepartmentID" class="form-label"></label>
+                <select asp-for="DepartmentID" class="form-control">
+                    <option value="">-- Select Department --</option>
+                    @foreach (var department in ViewBag.Departments)
+                    {
+                        <option value="@department.ID" selected="@(Model.DepartmentID == department.ID ? "selected" : null)">
+                            @department.Name
+                        </option>
+                    }
+                </select>
+                <span asp-validation-for="DepartmentID" class="text-danger"></span>
+            </div>
+
+            <!-- Status -->
+            <div class="col-md-6">
+                <label asp-for="Status" class="form-label"></label>
+                <select asp-for="Status" class="form-control">
+                    @foreach (var status in Enum.GetValues(typeof(BusinessObject.Enum.TaskStatus)))
+                    {
+                        <option value="@status" selected="@(Model.Status == (BusinessObject.Enum.TaskStatus)status ? "selected" : null)">
+                            @status
+                        </option>
+                    }
+                </select>
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+
+            <!-- Start Date -->
+            <div class="col-md-6">
+                <label asp-for="StartDate" class="form-label"></label>
+                <input asp-for="StartDate" class="form-control" type="date">
+                <span asp-validation-for="StartDate" class="text-danger"></span>
+            </div>
+
+            <!-- End Date -->
+            <div class="col-md-6">
+                <label asp-for="EndDate" class="form-label"></label>
+                <input asp-for="EndDate" class="form-control" type="date">
+                <span asp-validation-for="EndDate" class="text-danger"></span>
+            </div>
+
+            <!-- Description -->
+            <div class="col-md-12">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="3" placeholder="Enter task details..."></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Update Task</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

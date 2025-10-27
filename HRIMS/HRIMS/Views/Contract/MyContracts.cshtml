@@ -1,0 +1,88 @@
+﻿@model List<BusinessObject.Entities.Contract>
+
+@{
+    ViewData["Title"] = "Contracts";
+    int currentPage = ViewBag.CurrentPage;
+    int totalPages = ViewBag.TotalPages;
+    int stt = (currentPage - 1) * ViewBag.PageSize + 1;
+}
+
+<div class="container mt-4">
+    <h2 style="text-transform: uppercase;">Contracts</h2>
+
+    <!-- Search Bar -->
+    <form method="get" class="mb-3">
+        <div class="input-group">
+            <input type="text" name="searchTerm" class="form-control" placeholder="Search by Employee Name" value="@ViewBag.SearchTerm">
+            <button type="submit" class="btn btn-primary">Search</button>
+            <a href="@Url.Action("MyContracts")" class="btn btn-secondary">Clear</a>
+        </div>
+    </form>
+
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Employee</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Contract Type</th>
+                <th>Salary Terms</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Count == 0)
+            {
+                <tr>
+                    <td colspan="7" class="text-center">No contracts found.</td>
+                </tr>
+            }
+            else
+            {
+                @foreach (var contract in Model)
+                {
+                    <tr>
+                        <td>@stt</td>
+                        <td>@contract.Employee.User.FullName</td>
+                        <td>@contract.StartDate.ToShortDateString()</td>
+                        <td>@contract.EndDate.ToShortDateString()</td>
+                        <td>@contract.ContractType</td>
+                        <td>@contract.SalaryTerms</td>
+                        <td>
+                            <a asp-action="MyContract" asp-route-id="@contract.ID" class="btn btn-info btn-sm">Details</a>
+                        </td>
+                    </tr>
+                    stt++;
+                }
+            }
+        </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <nav>
+        <ul class="pagination justify-content-center">
+            @if (currentPage > 1)
+            {
+                <li class="page-item"><a class="page-link" href="?searchTerm=@ViewBag.SearchTerm&pageNumber=1">First</a></li>
+                <li class="page-item"><a class="page-link" href="?searchTerm=@ViewBag.SearchTerm&pageNumber=@(currentPage - 1)">Previous</a></li>
+            }
+
+            <li class="page-item active"><span class="page-link">@currentPage</span></li>
+
+            @if (currentPage < totalPages)
+            {
+                <li class="page-item"><a class="page-link" href="?searchTerm=@ViewBag.SearchTerm&pageNumber=@(currentPage + 1)">Next</a></li>
+                <li class="page-item"><a class="page-link" href="?searchTerm=@ViewBag.SearchTerm&pageNumber=@totalPages">Last</a></li>
+            }
+        </ul>
+    </nav>
+</div>
+
+<script>
+    function confirmDelete(contractId) {
+        if (confirm("Are you sure you want to delete this contract?")) {
+            window.location.href = "/Contract/Delete/" + contractId;
+        }
+    }
+</script>

@@ -1,0 +1,75 @@
+﻿@model DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container mt-4">
+    <h2 class="text-uppercase">Dashboard</h2>
+
+    <div class="row">
+        <!-- Employees Count -->
+        <div class="col-md-3">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-header">Total Employees</div>
+                <div class="card-body">
+                    <h3 class="card-title">@Model.TotalEmployees</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Departments Count -->
+        <div class="col-md-3">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-header">Departments</div>
+                <div class="card-body">
+                    <h3 class="card-title">@Model.TotalDepartments</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending Leave Requests -->
+        <div class="col-md-3">
+            <div class="card text-white bg-warning mb-3">
+                <div class="card-header">Pending Leave Requests</div>
+                <div class="card-body">
+                    <h3 class="card-title">@Model.PendingLeaveRequests</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Processed Payrolls -->
+        <div class="col-md-3">
+            <div class="card text-white bg-danger mb-3">
+                <div class="card-header">Processed Payrolls</div>
+                <div class="card-body">
+                    <h3 class="card-title">@Model.ProcessedPayrolls</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Attendance Records -->
+    <h4 class="mt-4">Recent Attendance</h4>
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Employee</th>
+                <th>Check-In</th>
+                <th>Check-Out</th>
+                <th>Work Hours</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var attendance in Model.RecentAttendances)
+            {
+                <tr>
+                    <td>@attendance.Employee.User.FullName</td>
+                    <td>@attendance.CheckIn.ToString("g")</td>
+                    <td>@attendance.CheckOut?.ToString("g")</td>
+                    <td>@attendance.WorkHours</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

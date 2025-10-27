@@ -1,0 +1,56 @@
+﻿@using BusinessObject.Entities
+@model List<FeedBack>
+@{
+    var userId = Context.Session.GetString("UserID");
+    var userEmail = Context.Session.GetString("UserEmail");
+    var userRole = Context.Session.GetString("UserRole");
+}
+@{
+    ViewData["Title"] = "Feedback";
+}
+
+<div class="container mt-4">
+    <h2 class="text-uppercase">Feedback</h2>
+
+    <a asp-action="Create" class="btn btn-primary mb-3">Create New Feedback</a>
+
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Title</th>
+                <th>Created Date</th>
+                <th>Created By</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var feedback in Model)
+            {
+                <tr>
+                    <td>@feedback.Title</td>
+                    <td>@feedback.CreatedDate.ToString("g")</td>
+                    <td>@feedback.CreatedBy.FullName</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@feedback.Id" class="btn btn-info btn-sm">View</a>
+                        @if (new Guid(userId) == feedback.CreatedById)
+                        {
+                            <a asp-action="Edit" asp-route-id="@feedback.Id" class="btn btn-warning btn-sm">Edit</a>
+                        }
+                        @if (userRole == "Admin" || userRole == "HR" || userRole == "Manager")
+                        {
+                            <button class="btn btn-danger btn-sm" onclick="confirmDelete('@feedback.Id')">Delete</button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function confirmDelete(feedBackId) {
+        if (confirm("Are you sure you want to delete this feedback?")) {
+            window.location.href = "/FeedBack/Delete/" + feedBackId;
+        }
+    }
+</script>

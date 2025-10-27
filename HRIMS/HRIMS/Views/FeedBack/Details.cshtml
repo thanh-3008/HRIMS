@@ -1,0 +1,64 @@
+﻿@using BusinessObject.Entities
+@model FeedBack
+@{
+    var userId = Context.Session.GetString("UserID");
+    var userEmail = Context.Session.GetString("UserEmail");
+    var userRole = Context.Session.GetString("UserRole");
+}
+@{
+    ViewData["Title"] = "Feedback Details";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">@Model.Title</h4>
+        </div>
+        <div class="card-body">
+            <p class="text-muted">
+                <i class="fas fa-user"></i> Created by: @Model.CreatedBy.FullName |
+                <i class="far fa-clock"></i> @Model.CreatedDate.ToString("f")
+            </p>
+            <hr />
+            <p class="lead">@Html.Raw(Model.Content)</p>
+        </div>
+        <div class="card-footer text-end">
+            <a asp-action="Index" class="btn btn-secondary">Back</a>
+        </div>
+    </div>
+
+    <h4 class="mt-4">Replies</h4>
+    @if (Model.Children != null && Model.Children.Any())
+    {
+        <ul class="list-group">
+            @foreach (var child in Model.Children)
+            {
+                <li class="list-group-item">
+                    <strong>@child.CreatedBy.FullName:</strong> @child.Content <br />
+                    <small class="text-muted">@child.CreatedDate.ToString("f")</small>
+                </li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p>No replies yet.</p>
+    }
+
+    <!-- Reply Form -->
+    <div class="card mt-4">
+        <div class="card-header bg-light">
+            <h5>Reply to this Feedback</h5>
+        </div>
+        <div class="card-body">
+            <form asp-action="Reply" method="post">
+                <input type="hidden" name="ParentId" value="@Model.Id" />
+                <div class="mb-3">
+                    <label for="Content" class="form-label">Content</label>
+                    <textarea class="form-control" id="Content" name="Content" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-success">Submit Reply</button>
+            </form>
+        </div>
+    </div>
+</div>

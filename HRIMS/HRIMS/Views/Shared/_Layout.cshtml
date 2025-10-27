@@ -1,0 +1,132 @@
+﻿@{
+    var userId = Context.Session.GetString("UserID");
+    var userEmail = Context.Session.GetString("UserEmail");
+    var userRole = Context.Session.GetString("UserRole");
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - HRIMS</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/HRIMS.styles.css" asp-append-version="true" />
+    <style>
+        .sidebar {
+            height: 100vh;
+            width: 300px;
+            position: fixed;
+            background-color: #343a40;
+            padding-top: 20px;
+            overflow-y: auto;
+        }
+
+            .sidebar .list-group-item {
+                border: none;
+            }
+
+                .sidebar .list-group-item:hover {
+                    background-color: #495057;
+                }
+
+        .content {
+            margin-left: 300px;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="d-flex">
+        <div class="sidebar p-3">
+            <h4 class="text-white text-center mb-4">HRIMS</h4>
+
+            @if (userRole == "Admin")
+            {
+                <div class="mb-3 border rounded bg-dark">
+                    <div class="p-2 bg-secondary text-white fw-bold">Admin Panel</div>
+                    <div class="list-group list-group-flush">
+                        <a asp-controller="Dashboard" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">Dashboard</a>
+                        <a asp-controller="Account" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">Employee Management</a>
+                        <a asp-controller="Department" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">Department Management</a>
+                        <a asp-controller="Contract" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">Contract Management</a>
+                        <a asp-controller="Payroll" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">Payroll Management</a>
+                        <a asp-controller="Attendance" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">Attendance Management</a>
+                        <a asp-controller="LeaveRequest" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">Leave Request Management</a>
+                        <a asp-controller="Task" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">Task Management</a>
+                        <a asp-controller="JobPost" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">Recruitment Management</a>
+                    </div>
+                </div>
+            }
+
+            @if (userRole == "HR")
+            {
+                <div class="mb-3 border rounded bg-dark">
+                    <div class="p-2 bg-secondary text-white fw-bold">HR Panel</div>
+                    <div class="list-group list-group-flush">
+                        <a asp-controller="Dashboard" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">Dashboard</a>
+                        <a asp-controller="Account" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">Employee Management</a>
+                        <a asp-controller="Department" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">Department Management</a>
+                        <a asp-controller="Contract" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">Contract Management</a>
+                        <a asp-controller="Attendance" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">Attendance Management</a>
+                        <a asp-controller="LeaveRequest" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">Leave Request Management</a>
+                        <a asp-controller="JobPost" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">Recruitment Management</a>
+                    </div>
+                </div>
+            }
+
+            @if (userRole == "Manager")
+            {
+                <div class="mb-3 border rounded bg-dark">
+                    <div class="p-2 bg-secondary text-white fw-bold">Manager Panel</div>
+                    <div class="list-group list-group-flush">
+                        <a asp-controller="Dashboard" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">Dashboard</a>
+                        <a asp-controller="Contract" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">Contract Management</a>
+                        <a asp-controller="Payroll" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">Payroll Management</a>
+                        <a asp-controller="Attendance" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">Attendance Management</a>
+                        <a asp-controller="LeaveRequest" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">Leave Request Management</a>
+                        <a asp-controller="Task" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">Task Management</a>
+                    </div>
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(userId))
+            {
+                <div class="mb-3 border rounded bg-dark">
+                    <div class="p-2 bg-secondary text-white fw-bold">Personal</div>
+                    <div class="list-group list-group-flush">
+                        <a asp-controller="Notification" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">Notification</a>
+                        <a asp-controller="FeedBack" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">FeedBack</a>
+                        <a asp-controller="Department" asp-action="MyDepartment" class="list-group-item list-group-item-action bg-dark text-white">My Department</a>
+                        <a asp-controller="Contract" asp-action="MyContracts" class="list-group-item list-group-item-action bg-dark text-white">My Contract</a>
+                        <a asp-controller="Payroll" asp-action="MyPayroll" class="list-group-item list-group-item-action bg-dark text-white">My Payroll</a>
+                        <a asp-controller="Attendance" asp-action="MyAttendance" class="list-group-item list-group-item-action bg-dark text-white">My Attendance</a>
+                        <a asp-controller="LeaveRequest" asp-action="EmployeeRequests" class="list-group-item list-group-item-action bg-dark text-white">My Leave Requests</a>
+                        <a asp-controller="Task" asp-action="MyTask" class="list-group-item list-group-item-action bg-dark text-white">My Task</a>
+                        <a asp-controller="Account" asp-action="Profile" asp-route-id="@userId" class="list-group-item list-group-item-action bg-dark text-white">View Profile</a>
+                        <a asp-controller="Account" asp-action="Logout" class="list-group-item list-group-item-action bg-danger text-white">Logout</a>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login" class="list-group-item list-group-item-action bg-primary text-white">Login</a>
+                <a asp-controller="JobPost" asp-action="IndexGuest" class="list-group-item list-group-item-action bg-dark text-white">Recruitment</a>
+            }
+        </div>
+
+        <!-- Main Content -->
+        <div class="content w-100">
+            <main role="main" class="pb-3">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

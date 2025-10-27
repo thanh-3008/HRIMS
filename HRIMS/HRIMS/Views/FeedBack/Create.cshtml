@@ -1,0 +1,29 @@
+﻿@using BusinessObject.Entities
+@model FeedBack
+
+@{
+    ViewData["Title"] = "Create Feedback";
+}
+
+<div class="container mt-4">
+    <h2 class="text-uppercase">Create Feedback</h2>
+
+    <form asp-action="Create" method="post">
+        <input type="hidden" asp-for="ParentId" value="@ViewBag.ParentId" />
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" placeholder="Enter title">
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Content" class="form-label"></label>
+            <textarea asp-for="Content" class="form-control" rows="4" placeholder="Enter feedback details..."></textarea>
+            <span asp-validation-for="Content" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

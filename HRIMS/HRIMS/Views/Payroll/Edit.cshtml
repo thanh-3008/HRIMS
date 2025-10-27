@@ -1,0 +1,86 @@
+﻿@model PayrollViewModel
+
+@{
+    ViewData["Title"] = "Edit Payroll";
+}
+
+<div class="container mt-4">
+    <h2 class="text-uppercase">Edit Payroll Record</h2>
+
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="ID" /> <!-- Hidden ID field -->
+
+        <div class="row g-3">
+            <!-- Employee Selection -->
+            <div class="col-md-6">
+                <label asp-for="EmployeeID" class="form-label"></label>
+                <select asp-for="EmployeeID" class="form-control" disabled>
+                    <option value="">-- Select Employee --</option>
+                    @foreach (var employee in ViewBag.Employees)
+                    {
+                        <option value="@employee.ID" selected="@(Model.EmployeeID == employee.ID ? "selected" : null)">
+                            @employee.User.FullName
+                        </option>
+                    }
+                </select>
+                <input type="hidden" asp-for="EmployeeID" /> <!-- Keep the EmployeeID when submitting -->
+            </div>
+
+            <!-- Basic Salary (Read-only) -->
+            <div class="col-md-6">
+                <label asp-for="BasicSalary" class="form-label"></label>
+                <input asp-for="BasicSalary" class="form-control" type="number" readonly>
+            </div>
+
+            <!-- Bonus -->
+            <div class="col-md-6">
+                <label asp-for="Bonus" class="form-label"></label>
+                <input asp-for="Bonus" class="form-control" type="number">
+                <span asp-validation-for="Bonus" class="text-danger"></span>
+            </div>
+
+            <!-- Deductions -->
+            <div class="col-md-6">
+                <label asp-for="Deductions" class="form-label"></label>
+                <input asp-for="Deductions" class="form-control" type="number">
+                <span asp-validation-for="Deductions" class="text-danger"></span>
+            </div>
+
+            <!-- Net Salary (Auto-calculated) -->
+            <div class="col-md-6">
+                <label asp-for="NetSalary" class="form-label"></label>
+                <input asp-for="NetSalary" class="form-control" type="number" readonly>
+            </div>
+
+            <!-- Payment Date -->
+            <div class="col-md-6">
+                <label asp-for="PaymentDate" class="form-label"></label>
+                <input asp-for="PaymentDate" class="form-control" type="date">
+                <span asp-validation-for="PaymentDate" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Update Payroll</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function () {
+            $("#Bonus, #Deductions").on("input", function () {
+                calculateNetSalary();
+            });
+
+            function calculateNetSalary() {
+                var basicSalary = parseFloat($("#BasicSalary").val()) || 0;
+                var bonus = parseFloat($("#Bonus").val()) || 0;
+                var deductions = parseFloat($("#Deductions").val()) || 0;
+                $("#NetSalary").val(basicSalary + bonus - deductions);
+            }
+        });
+    </script>
+}

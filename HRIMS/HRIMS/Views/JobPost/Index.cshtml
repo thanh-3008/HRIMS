@@ -1,0 +1,39 @@
+﻿@model List<BusinessObject.Entities.JobPost>
+
+@{
+    ViewData["Title"] = "Job Posts";
+}
+
+<div class="container mt-4">
+    <h2>Job Posts</h2>
+
+    <div class="mb-3">
+        <a asp-action="Create" class="btn btn-success">+ Add Job Post</a>
+    </div>
+
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Title</th>
+                <th>Position</th>
+                <th>Quantity</th>
+                <th>Salary</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var job in Model)
+            {
+                <tr>
+                    <td>@job.Title</td>
+                    <td>@job.Position</td>
+                    <td>@job.Quanity</td>
+                    <td>@job.Salary</td>
+                    <td>
+                        <a asp-action="Detail" asp-route-id="@job.Id" class="btn btn-info btn-sm">View</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

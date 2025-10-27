@@ -1,0 +1,54 @@
+﻿@using BusinessObject.Enum
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container mt-4">
+    <h2 style="text-transform: uppercase;">Register New User</h2>
+    <form asp-action="Register" method="post">
+        <div class="mb-3">
+            <label asp-for="FullName" class="form-label">Full Name</label>
+            <input asp-for="FullName" class="form-control" required>
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label">Email</label>
+            <input asp-for="Email" type="email" class="form-control" required>
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label">Password</label>
+            <input asp-for="Password" type="password" class="form-control" required>
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Role" class="form-label">Role</label>
+            <select asp-for="Role" asp-items="Html.GetEnumSelectList<UserRole>()" class="form-select"></select>
+            <span asp-validation-for="Role" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DepartmentID" class="form-label">Department</label>
+            <select asp-for="DepartmentID" asp-items="ViewBag.Departments" class="form-select"></select>
+            <span asp-validation-for="DepartmentID" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="JobTitle" class="form-label">Job Title</label>
+            <input asp-for="JobTitle" class="form-control" required>
+            <span asp-validation-for="JobTitle" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="EmploymentStatus" class="form-label">Employment Status</label>
+            <select asp-for="EmploymentStatus" asp-items="Html.GetEnumSelectList<EmploymentStatus>()" class="form-select"></select>
+            <span asp-validation-for="EmploymentStatus" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Register</button>
+    </form>
+</div>

@@ -1,0 +1,30 @@
+﻿@model HRIMS.Models.UserViewModel
+
+@{
+    ViewData["Title"] = "User Profile";
+}
+
+<div class="container mt-5">
+    <h2 style="text-transform: uppercase;">User Profile</h2>
+    <dl class="row">
+        <dt class="col-sm-3">Full Name</dt>
+        <dd class="col-sm-9">@Model.FullName</dd>
+
+        <dt class="col-sm-3">Email</dt>
+        <dd class="col-sm-9">@Model.Email</dd>
+
+        <dt class="col-sm-3">Role</dt>
+        <dd class="col-sm-9">@Model.Role</dd>
+
+        <dt class="col-sm-3">Department</dt>
+        <dd class="col-sm-9">@Model.DepartmentName</dd>
+
+        <dt class="col-sm-3">Job Title</dt>
+        <dd class="col-sm-9">@Model.JobTitle</dd>
+
+        <dt class="col-sm-3">Employment Status</dt>
+        <dd class="col-sm-9">@Model.EmploymentStatus</dd>
+    </dl>
+    <a asp-action="ChangePassword" class="btn btn-secondary">Update password</a>
+</div>
+

@@ -1,0 +1,32 @@
+﻿@using BusinessObject.Entities
+@model Notification
+
+@{
+    ViewData["Title"] = "Create Notification";
+}
+
+<div class="container mt-4">
+    <h2 class="text-uppercase">Create Notification</h2>
+
+    <form asp-action="Create" method="post">
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" placeholder="Enter title">
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Content" class="form-label"></label>
+            <textarea asp-for="Content" class="form-control" rows="4" placeholder="Enter notification details..."></textarea>
+            <span asp-validation-for="Content" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Priotity" class="form-label"></label>
+            <input asp-for="Priotity" class="form-control" placeholder="Enter priotity">
+            <span asp-validation-for="Priotity" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Create</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
